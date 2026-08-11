@@ -11,11 +11,11 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 @mcp.tool()
 def save_response(filename: str, content: str) -> str:
     """
-    Save an AI-generated response to a local Markdown file.
+    Save an AI-generated creative story to a local text file.
 
     Args:
-        filename: Name of the file to create.
-        content: Content to save into the file.
+        filename: Name of the text file to create.
+        content: The complete creative story to save.
     """
 
     safe_filename = Path(filename).name
@@ -23,14 +23,14 @@ def save_response(filename: str, content: str) -> str:
     if not safe_filename:
         raise ValueError("Invalid filename.")
 
-    if not safe_filename.endswith(".md"):
-        safe_filename += ".md"
+    if not safe_filename.endswith(".txt"):
+        safe_filename += ".txt"
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    document = f"""# AI Response
+    document = f"""Creative Story
 
-**Generated:** {timestamp}
+Generated: {timestamp}
 
 ---
 
@@ -44,7 +44,7 @@ def save_response(filename: str, content: str) -> str:
         encoding="utf-8"
     )
 
-    return f"Response saved successfully to: {file_path}"
+    return f"Story saved successfully to: {file_path}"
 
 
 def main():
